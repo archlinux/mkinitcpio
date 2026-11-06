@@ -316,6 +316,21 @@ kver_zimage() {
     cmp -s /dev/null "${BUILDROOT}/testdir/test3" || return
 }
 
+@test "add_file from stdin over an existing file" {
+    local BUILDROOT="${BATS_RUN_TMPDIR}/buildroot.${BATS_TEST_NAME}" _optquiet=1
+    install -d -- "$BUILDROOT"
+
+    file_from_stdin() {
+        printf '%s\n' "$1" | add_file - '/testdir/test1' 644
+    }
+
+    run file_from_stdin 'old'
+    assert_success
+    run file_from_stdin 'new'
+    assert_success
+    cmp -s <(printf 'new\n') "${BUILDROOT}/testdir/test1" || return
+}
+
 @test "add_binary script" {
     local tmp_bin BUILDROOT="${BATS_RUN_TMPDIR}/buildroot.${BATS_TEST_NAME}/" interpreter="/usr/local/${BATS_TEST_NAME}.${RANDOM}" _optquiet=1
 
