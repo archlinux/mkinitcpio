@@ -603,7 +603,7 @@ all_modules() {
     done
     shift $(( OPTIND - 1 ))
 
-    # _d_kmoduledir is assigned in mkinitcpio
+    # _modtree is assigned in mkinitcpio
     # shellcheck disable=SC2154
     while read -r -d '' mod; do
         (( ++count ))
@@ -615,7 +615,7 @@ all_modules() {
         mod="${mod##*/}"
         mod="${mod%.ko*}"
         printf '%s\n' "${mod//-/_}"
-    done < <(LC_ALL=C.UTF-8 find "$_d_kmoduledir" -name '*.ko*' -print0 2>/dev/null | grep -EZz "$@")
+    done < <(printf "%s\0" "${_modtree[@]}" | grep -EZz "$@")
 
     (( count ))
 }
@@ -1345,6 +1345,8 @@ install_modules() {
     (( ${#zst_comp[*]} )) && zstd -d --rm -q "${zst_comp[@]}"
 
     msg "Generating module dependencies"
+    # _d_kmoduledir is assigned in mkinitcpio
+    # shellcheck disable=SC2154
     for p in "$_d_kmoduledir"/modules.{builtin,builtin.modinfo,order}; do
         add_file "${p}" "${moduledest}/"
     done
