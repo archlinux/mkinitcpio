@@ -615,7 +615,7 @@ all_modules() {
         mod="${mod##*/}"
         mod="${mod%.ko*}"
         printf '%s\n' "${mod//-/_}"
-    done < <(printf "%s\0" "${_modtree[@]}" | grep -EZz "$@")
+    done < <(printf "%s\0" "${_modtree[@]}" | grep -EZz -f <(printf "%s\n" "$@"))
 
     (( count ))
 }
