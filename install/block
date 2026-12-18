@@ -2,43 +2,36 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 build() {
+    local -a patterns=(
+        # pata, sata, scsi, nvme
+        '/(block|ata|scsi|fusion|nvme)/'
+        # usb
+        '/usb/host'
+        '/drivers/usb/storage/'
+        # firewire
+        '/drivers/firewire/'
+        # mmc
+        '/(drivers/mmc|tifm_)'
+        # spi (mmc in spi mode)
+        '/drivers/spi/'
+        # regulator (for mmc)
+        '/drivers/regulator/'
+        # virtio
+        'virtio'
+        # nvdimm
+        '/drivers/nvdimm/'
+        # pci controller
+        '/drivers/pci/controller/'
+        # low-level drivers for certain pci/usb controllers
+        '/drivers/mfd/'
+        '/drivers/clk/'
+        '/drivers/phy/'
+        # ufs
+        '/drivers/ufs/'
+    )
+
     map add_module 'ahci?' 'sd_mod?' 'usb_storage?' 'uas?' 'mmc_block?' 'nvme?' 'virtio_scsi?' 'virtio_blk?'
-
-    # pata, sata, scsi, nvme
-    add_checked_modules '/(block|ata|scsi|fusion|nvme)/'
-
-    # usb
-    add_checked_modules -f '(_cs|sl811_hcd|isp116x_hcd)' '/usb/host'
-    add_checked_modules '/drivers/usb/storage/'
-
-    # firewire
-    add_checked_modules '/drivers/firewire/'
-
-    # mmc
-    add_checked_modules '/(drivers/mmc|tifm_)'
-
-    # spi (mmc in spi mode)
-    add_checked_modules '/drivers/spi/'
-
-    # regulator (for mmc)
-    add_checked_modules '/drivers/regulator/'
-
-    # virtio
-    add_checked_modules 'virtio'
-
-    # nvdimm
-    add_checked_modules '/drivers/nvdimm/'
-
-    # pci controller
-    add_checked_modules '/drivers/pci/controller/'
-
-    # low-level drivers for certain pci/usb controllers
-    add_checked_modules '/drivers/mfd/'
-    add_checked_modules '/drivers/clk/'
-    add_checked_modules '/drivers/phy/'
-
-    # ufs
-    add_checked_modules '/drivers/ufs/'
+    add_checked_modules -f '/usb/host/.*(_cs|sl811_hcd|isp116x_hcd)' "${patterns[@]}"
 }
 
 help() {
