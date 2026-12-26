@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 get_host_vendor() {
-    if grep -aiq 'vendor_id.*amd' /proc/cpuinfo 2>/dev/null; then
+    if LC_ALL=C.UTF-8 grep -aiq 'vendor_id.*amd' /proc/cpuinfo 2>/dev/null; then
         echo 'amd'
-    elif grep -aiq 'vendor_id.*intel' /proc/cpuinfo 2>/dev/null; then
+    elif LC_ALL=C.UTF-8 grep -aiq 'vendor_id.*intel' /proc/cpuinfo 2>/dev/null; then
         echo 'intel'
     fi
 }
