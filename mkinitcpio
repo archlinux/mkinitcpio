@@ -354,7 +354,7 @@ build_image() {
             if (( ${#compressed_files[@]} )) && pushd "$BUILDROOT" >/dev/null; then
                 quiet "Moving to early root: '%s'" "${compressed_files[@]#.}"
                 # try to hard link files, fall back to copy if that fails
-                cp -flt "$EARLYROOT" --parents "${compressed_files[@]}" 2>/dev/null \
+                cp -flpt "$EARLYROOT" --parents "${compressed_files[@]}" 2>/dev/null \
                     || cp -fat "$EARLYROOT" --parents "${compressed_files[@]}"
                 rm -f "${compressed_files[@]}"
                 # delete moved directories if they are empty, sorted by depth ascending

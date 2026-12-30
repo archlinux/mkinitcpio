@@ -212,6 +212,8 @@ build() {
     mkdir -p "\$BUILDROOT"/test/{compressed,mixed,uncompressed}
     touch "\$BUILDROOT"/test/{compressed/dummy,mixed/dummy}.zst
     touch "\$BUILDROOT"/test/{mixed/dummy,uncompressed/dummy}
+    chmod 755 "\$BUILDROOT"/test/compressed
+    chmod 750 "\$BUILDROOT"/test/mixed
 }
 EOH
 
@@ -224,6 +226,10 @@ EOH
     assert_line 'test/compressed/dummy.zst'
     assert_line 'test/mixed/dummy.zst'
     refute_line 'test/uncompressed'
+
+    run ./lsinitcpio --early --verbose "$tmpdir/initramfs.img"
+    assert_line --regexp '^drwxr-xr-x .* test/compressed/?$'
+    assert_line --regexp '^drwxr-x--- .* test/mixed/?$'
 
     run ./lsinitcpio --cpio "$tmpdir/initramfs.img"
     refute_line 'test/compressed'
