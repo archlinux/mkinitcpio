@@ -1,5 +1,62 @@
 mkinitcpio - Arch Linux initramfs generation tools
 
+CHANGES WITH v43
+
+        Changes in mkinitcpio:
+
+        * Allow turning off the "Possibly missing firmware for module" messages
+          by using a MISSING_FIRMWARE_WARNING variable to mkinitcpio.conf.
+
+        * Fix an issue where an early initramfs image was created even if
+          contained no files.
+
+        * Append 4 zero bytes to an LZ4-compressed initramfs stored in an UKI
+          to allow the kernel to detect its end.
+
+        * Fix an issue in the add_file function that prevented a piped source
+          from being added.
+
+        * The add_all_modules and add_checked_modules functions gained support
+          for multiple patterns and were optimized to not search for the kernel
+          modules each time they are invoked.
+
+        * Properly preserve directory permissions when moving files to the early
+          initramfs.
+
+        Changes in hooks:
+
+        * install/sd-verity deprecates the mkinitcpio-specific
+          /etc/veritytab.initramfs file in favour of using the x-initrd.attach
+          option in /etc/veritytab (in the fifth field).
+
+        * install/filesystems includes the vfat module in systemd-based
+          initramfs since systemd-gpt-auto-generator could try to mount the EFI
+          system partition in certain setups.
+
+        * install/systemd adds unit dependencies specific with BindsTo=.
+
+        * install/keyboard unconditionally adds USB host controller modules to
+          ensure the kernel modules needed to use a keyboard through a USB hub
+          are included.
+
+        * install/systemd includes .nvpcr files from all supported search paths
+          (/etc/nvpcr/, /usr/local/lib/nvpcr/ and /usr/lib/nvpcr/).
+
+        * install/systemd searches for unit files in the same order as systemd
+          does (/etc/ before /usr/local/lib/ and /usr/lib/).
+
+        * install/systemd includes systemd-tpm2-generator and tpm2.target
+          because of changes in systemd v263.
+
+        * install/microcode uses the C.UTF-8 locale when grepping /proc/cpuinfo
+          to prevent locale-specific issues.
+
+        Contributions from: Aidan Dang, AlphaJack, Benjamin Robin,
+        Josephine Pfeiffer, João António, Thomas Hebb, Vasiliy Stelmachenok,
+        nl6720
+
+        - 2026-12-30
+
 CHANGES WITH v42.2
 
         Changes in hooks:
