@@ -942,7 +942,8 @@ add_file() {
         # skip adding an already existing file
         if [[ ! -f "${BUILDROOT}${dest/%\//\/${src##*/}}" ]]; then
             :
-        elif [[ -z "$mode" || ( -n "$mode" && "$mode" == "$(stat -c %a -- "${BUILDROOT}${dest/%\//\/${src##*/}}")" ) ]]; then
+        # a pipe can be read only once, comparing it would leave nothing to install
+        elif [[ ( ! -p "$src" ) && ( -z "$mode" || ( -n "$mode" && "$mode" == "$(stat -c %a -- "${BUILDROOT}${dest/%\//\/${src##*/}}")" ) ) ]]; then
             cmp -s -- "$src" "${BUILDROOT}${dest}" && return 0
         fi
         quiet 'overwriting file: %s' "${dest/%\//\/${src##*/}}"
