@@ -32,7 +32,7 @@ _optuki='' _optcmdline='' _optsplash='' _optkernelimage='' _optuefistub=''
 _optshowautomods=0 _optsavetree=0 _optshowmods=0 _optremove=0 _optnocmdline=0 _optnoukify=0 _optnopost=0
 _optquiet=1 _optcolor=1 _optconfd=1
 _optincludes=()
-_optskiphooks=() _optaddhooks=() _hooks=() _optpreset=() _tmpfiles=() _generated=()
+_optskiphooks=() _optaddhooks=() _hooks=() _optpreset=() _tmpfiles=() _generated=() _modtree=()
 declare -A _runhooks _addedmodules _modpaths _autodetect_cache
 
 # export a sane PATH
@@ -224,6 +224,11 @@ compute_d_fwpath() {
             ! in_array "$fw_dir" "${_d_fwpath[@]}" && _d_fwpath+=("$fw_dir")
         fi
     done
+}
+
+compute_modtree() {
+    # shellcheck disable=SC2154
+    mapfile -d '' -t _modtree < <(LC_ALL=C.UTF-8 find "$_d_kmoduledir" -name '*.ko*' -print0 2>/dev/null)
 }
 
 compute_hookset() {
@@ -1193,6 +1198,7 @@ set -o functrace
 trap '(( $? )) && [[ "$FUNCNAME" == add_* ]] && (( ++_builderrors ))' RETURN
 
 preload_builtin_modules
+[[ "$KERNELVERSION" == 'none' ]] || compute_modtree
 
 map run_build_hook "${_hooks[@]}" || (( ++_builderrors ))
 
