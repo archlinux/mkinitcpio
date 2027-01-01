@@ -218,7 +218,7 @@ analyze_image() {
     IFS=/ read -r _ _ _ kernver _ <<<"${modules[0]#$workdir/initcpio/}"
     shopt -u globstar nullglob
 
-    mapfile -t binaries < <(LC_ALL=C.UTF-8 find "$workdir/initcpio/usr/bin" -type f -printf %f\\n)
+    mapfile -d '' -t binaries < <(LC_ALL=C.UTF-8 find "$workdir/initcpio/usr/bin" -type f -printf '%f\0' | sort -uz)
 
     read -r version <"$workdir/initcpio/VERSION"
 
@@ -274,7 +274,7 @@ analyze_image() {
     fi
 
     msg 'Included binaries (%d):' "${#binaries[@]}"
-    printf '  %s\n' "${binaries[@]}" | LC_ALL=C.UTF-8 sort | column -c"${columns}"
+    printf '  %s\n' "${binaries[@]}" | column -c"${columns}"
     printf '\n'
 
     if [[ -n "$EARLYHOOKS" ]]; then

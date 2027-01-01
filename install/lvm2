@@ -24,7 +24,7 @@ build() {
     add_binary 'pdata_tools'
     while IFS='' read -r -d '' symlink; do
         add_symlink "$symlink"
-    done < <(LC_ALL=C.UTF-8 find -L /usr/bin/ -samefile "$(type -P pdata_tools)" -xtype l -print0)
+    done < <(LC_ALL=C.UTF-8 find -L /usr/bin/ -samefile "$(type -P pdata_tools)" -xtype l -print0 | LC_ALL=C.UTF-8 sort -uz)
 
     # udev rules and lvm configuration
     map add_udev_rule \

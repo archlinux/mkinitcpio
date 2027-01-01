@@ -4,7 +4,7 @@
 build() {
     local bin
 
-    LC_ALL=C.UTF-8 find "$BUILDROOT" -type f -perm -u+w -print0 2>/dev/null | while read -r -d '' bin; do
+    while IFS='' read -r -d '' bin; do
         case $(file -bi "$bin") in
             *application/x-sharedlib*)
                 # Libraries (.so)
@@ -27,7 +27,7 @@ build() {
                 strip --strip-debug "$bin"
                 ;;
         esac
-    done
+    done < <(LC_ALL=C.UTF-8 find "$BUILDROOT" -type f -perm -u+w -print0 2>/dev/null | LC_ALL=C.UTF-8 sort -uz)
 }
 
 help() {

@@ -228,7 +228,7 @@ compute_d_fwpath() {
 
 compute_modtree() {
     # shellcheck disable=SC2154
-    mapfile -d '' -t _modtree < <(LC_ALL=C.UTF-8 find "$_d_kmoduledir" -name '*.ko*' -print0 2>/dev/null)
+    mapfile -d '' -t _modtree < <(LC_ALL=C.UTF-8 find "$_d_kmoduledir" -name '*.ko*' -print0 2>/dev/null | LC_ALL=C.UTF-8 sort -uz)
 }
 
 compute_hookset() {

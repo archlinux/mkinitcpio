@@ -46,9 +46,9 @@ build() {
                 process_keymap_file "$1"
             else
                 # Search for the keymap in /usr/share/kbd/keymaps/
-                while read -r f; do
+                while IFS='' read -r -d '' f; do
                     process_keymap_file "$f"
-                done < <(LC_ALL=C.UTF-8 find /usr/share/kbd/keymaps/ -type f -regex ".*/${1}\(\.map\|\.inc\)?\(\.gz\|\.bz2|\.zst\)?")
+                done < <(LC_ALL=C.UTF-8 find /usr/share/kbd/keymaps/ -type f -regex ".*/${1}\(\.map\|\.inc\)?\(\.gz\|\.bz2|\.zst\)?" -print0 | LC_ALL=C.UTF-8 sort -uz)
             fi
         }
 

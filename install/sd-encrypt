@@ -37,13 +37,13 @@ build() {
 
     # add libraries dlopen()ed by systemd-cryptsetup
     for LIB in fido2 cryptsetup; do
-        LC_ALL=C.UTF-8 find /usr/lib/ -maxdepth 1 -name "lib${LIB}.so*" | while read -r FILE; do
+        while IFS='' read -r -d '' FILE; do
             if [[ -L "${FILE}" ]]; then
                 add_symlink "${FILE}"
             else
                 add_binary "${FILE}"
             fi
-        done
+        done < <(LC_ALL=C.UTF-8 find /usr/lib/ -maxdepth 1 -name "lib${LIB}.so*" -print0 | LC_ALL=C.UTF-8 sort -uz)
     done
 
     # add mkswap for creating swap space on the fly (see 'swap' in crypttab(5))

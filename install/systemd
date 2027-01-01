@@ -180,13 +180,13 @@ build() {
     #  audit   -> libsystemd-shared
     #  pam     -> libsystemd-shared
     for LIB in kmod tss2-{esys,rc,mu,tcti-'*'} qrencode seccomp acl blkid mount audit pam; do
-        LC_ALL=C.UTF-8 find /usr/lib/ -maxdepth 1 -name "lib${LIB}.so*" | while read -r FILE; do
+        while IFS='' read -r -d '' FILE; do
             if [[ -L "${FILE}" ]]; then
                 add_symlink "${FILE}"
             else
                 add_binary "${FILE}"
             fi
-        done
+        done < <(LC_ALL=C.UTF-8 find /usr/lib/ -maxdepth 1 -name "lib${LIB}.so*" -print0 | LC_ALL=C.UTF-8 sort -uz)
     done
 
     add_symlink "/usr/lib/systemd/system/default.target" "initrd.target"

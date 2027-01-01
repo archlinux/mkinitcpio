@@ -1392,7 +1392,7 @@ find_module_from_symbol() {
                 mod="${mod%.ko*}"
                 printf '%s\n' "${mod//-/_}"
             fi
-        done < <(LC_ALL=C.UTF-8 find "$moduledir" -name '*.ko*' -print0 2>/dev/null)
+        done < <(LC_ALL=C.UTF-8 find "$moduledir" -name '*.ko*' -print0 2>/dev/null | LC_ALL=C.UTF-8 sort -uz)
     done
 }
 
